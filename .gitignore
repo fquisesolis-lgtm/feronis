@@ -1,0 +1,7 @@
+feronis.db
+config.json
+__pycache__/
+*.pyc
+*.pyo
+.env
+{static/

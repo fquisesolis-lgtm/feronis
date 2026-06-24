@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FERØNIS - Tienda de Ropa</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo" onclick="mostrarInicio()">FER<span>Ø</span>NIS</a>
+    <input type="checkbox" id="menuToggle">
+    <label for="menuToggle" class="burger"><i class="fas fa-bars"></i></label>
+    <ul class="nav-links">
+      <li><a onclick="mostrarInicio()">Inicio</a></li>
+      <li><a onclick="mostrarProductos('TODOS')">Productos</a></li>
+      <li><a onclick="mostrarOfertas()">Ofertas</a></li>
+      <li><a onclick="verPedidos()">Mis Pedidos</a></li>
+      <li><a onclick="irContacto()">Contacto</a></li>
+      <li id="navDashLink" style="display:none"><a onclick="window.location='/dashboard'" class="nav-dash-btn"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div id="userInfo" class="user-chip" style="display:none">
+        <i class="fas fa-user-circle"></i>
+        <span id="userName"></span>
+        <span id="userRolBadge" class="rol-badge"></span>
+        <button onclick="logout()" class="btn-logout">Salir</button>
+      </div>
+      <button id="loginBtn" class="btn-login" onclick="abrirModal('loginModal')">Ingresar</button>
+      <button class="btn-cart" onclick="abrirModal('carritoModal')">
+        <i class="fas fa-shopping-bag"></i>
+        <span id="cartCount" class="cart-badge">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero" id="inicio">
+  <div class="hero-content">
+    <span class="hero-tag">🔥 NUEVA COLECCIÓN 2025</span>
+    <h1>LO MEJOR<br><em>EN TENDENCIA</em></h1>
+    <p>Hasta 40% OFF · Envío gratis desde S/199</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="mostrarProductos('TODOS')"><i class="fas fa-shopping-bag"></i> Comprar Ahora</button>
+      <button class="btn-ghost" onclick="mostrarOfertas()">Ver Ofertas</button>
+    </div>
+    <div class="hero-stats">
+      <div><strong>+10K</strong><span>Clientas</span></div>
+      <div><strong>+50</strong><span>Modelos</span></div>
+      <div><strong>24/7</strong><span>Soporte</span></div>
+    </div>
+  </div>
+  <div class="carousel-wrap">
+    <div class="carousel-track" id="carouselTrack"></div>
+    <button class="c-btn c-prev" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+    <button class="c-btn c-next" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+    <div class="c-dots" id="cDots"></div>
+  </div>
+</header>
+
+<!-- ═══════════ OFERTAS ═══════════ -->
+<section class="section-ofertas" id="secOfertas">
+  <div class="container">
+    <div class="sec-header">
+      <h2>🎯 OFERTAS ESPECIALES</h2>
+      <p>Gran cierre de temporada — ¡Solo por tiempo limitado!</p>
+    </div>
+    <div class="ofertas-grid" id="ofertasGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════ PRODUCTOS ═══════════ -->
+<section class="section-productos" id="secProductos">
+  <div class="container">
+    <div class="sec-header">
+      <h2>🛍️ PRODUCTOS DESTACADOS</h2>
+      <p>Lo último en moda para ti</p>
+    </div>
+    <div class="cat-tabs">
+      <button class="cat-btn active" data-cat="TODOS"   onclick="mostrarProductos('TODOS')">✨ Todos</button>
+      <button class="cat-btn"        data-cat="POLO"    onclick="mostrarProductos('POLO')">👕 Polos</button>
+      <button class="cat-btn"        data-cat="LEGGINS" onclick="mostrarProductos('LEGGINS')">👖 Leggins</button>
+      <button class="cat-btn"        data-cat="CASACA"  onclick="mostrarProductos('CASACA')">🧥 Casacas</button>
+    </div>
+    <div class="productos-grid" id="productosGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════ BENEFICIOS ═══════════ -->
+<section class="section-beneficios">
+  <div class="container">
+    <div class="beneficios-grid">
+      <div class="bene"><i class="fas fa-truck"></i><h4>Envío Rápido</h4><p>Entregas en 24-48h</p></div>
+      <div class="bene"><i class="fas fa-undo-alt"></i><h4>Cambios Fáciles</h4><p>Hasta 30 días</p></div>
+      <div class="bene"><i class="fas fa-lock"></i><h4>Pago Seguro</h4><p>100% Protegido</p></div>
+      <div class="bene"><i class="fas fa-headset"></i><h4>Soporte 24/7</h4><p>Siempre disponible</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACTO ═══════════ -->
+<section class="section-contacto" id="secContacto" style="display:none;padding-top:90px">
+  <div class="container">
+    <div class="sec-header"><h2>📞 Contáctanos</h2><p>Estamos aquí para ayudarte</p></div>
+    <div class="contacto-grid">
+      <a class="c-card" href="tel:0800123456">
+        <div class="c-card-icon"><i class="fas fa-phone-alt"></i></div>
+        <h4>Línea gratuita</h4><p>0800-123-456</p>
+        <span class="c-card-action">Llamar ahora →</span>
+      </a>
+      <a class="c-card" href="https://wa.me/51965482625" target="_blank">
+        <div class="c-card-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
+        <h4>WhatsApp</h4><p>+51 965 482 625</p>
+        <span class="c-card-action">Escribir →</span>
+      </a>
+      <a class="c-card" href="mailto:ventas@feronis.com">
+        <div class="c-card-icon email"><i class="fas fa-envelope"></i></div>
+        <h4>Email</h4><p>ventas@feronis.com</p>
+        <span class="c-card-action">Enviar correo →</span>
+      </a>
+      <div class="c-card">
+        <div class="c-card-icon store"><i class="fas fa-store"></i></div>
+        <h4>Tiendas Físicas</h4><p>La Victoria · Gamarra</p>
+        <span class="c-card-action">Lun–Sáb 9am–7pm</span>
+      </div>
+    </div>
+    <div class="form-wrap">
+      <h3>✍️ Escríbenos</h3>
+      <p class="form-sub">Responderemos en menos de 24 horas</p>
+      <div class="form-row">
+        <input type="text"  id="cNombre"  placeholder="Tu nombre completo">
+        <input type="email" id="cEmail"   placeholder="Tu correo electrónico">
+      </div>
+      <select id="cMotivo">
+        <option value="">Motivo de consulta</option>
+        <option>Consulta sobre producto</option>
+        <option>Estado de mi pedido</option>
+        <option>Cambio o devolución</option>
+        <option>Problema con pago</option>
+        <option>Otro</option>
+      </select>
+      <textarea id="cMensaje" rows="4" placeholder="Cuéntanos tu consulta con detalle..."></textarea>
+      <button class="btn-primary btn-block" onclick="enviarContacto()"><i class="fas fa-paper-plane"></i> Enviar mensaje</button>
+      <div id="msgEnviado" class="msg-ok" style="display:none">✅ ¡Mensaje enviado! Te responderemos pronto.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="f-col brand-col">
+      <h3>FER<span>Ø</span>NIS</h3>
+      <p>Moda peruana con identidad propia. Diseños exclusivos para mujeres que marcan tendencia.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Tienda</h4>
+      <a onclick="mostrarProductos('POLO')">👕 Polos</a>
+      <a onclick="mostrarProductos('LEGGINS')">👖 Leggins</a>
+      <a onclick="mostrarProductos('CASACA')">🧥 Casacas</a>
+      <a onclick="mostrarOfertas()">🎯 Ofertas</a>
+    </div>
+    <div class="f-col">
+      <h4>Ayuda</h4>
+      <a onclick="abrirModal('cambiosModal')">🔄 Cambios y devoluciones</a>
+      <a onclick="abrirModal('terminosModal')">📜 Términos y condiciones</a>
+      <a onclick="mostrarContacto()">📞 Contacto</a>
+      <a href="https://wa.me/51965482625" target="_blank">💬 WhatsApp</a>
+    </div>
+    <div class="f-col">
+      <h4>Métodos de pago</h4>
+      <div class="pay-icons">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <span class="pay-tag">Yape</span>
+        <span class="pay-tag">Plin</span>
+      </div>
+      <h4 style="margin-top:20px">Envíos con</h4>
+      <div class="pay-icons">
+        <span class="pay-tag">Olva Courier</span>
+        <span class="pay-tag">Shalom</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 FERØNIS — Hecho con ❤️ en Lima, Perú</p>
+    <p>La Victoria · Gamarra · <a href="mailto:ventas@feronis.com">ventas@feronis.com</a></p>
+  </div>
+</footer>
+
+<!-- ════════════════════════ MODALES ════════════════════════ -->
+
+<!-- LOGIN / REGISTRO -->
+<div id="loginModal" class="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="cerrarModal('loginModal')"><i class="fas fa-times"></i></button>
+    <div class="modal-brand">FER<span>Ø</span>NIS</div>
+    <div class="modal-tabs">
+      <button class="m-tab active" id="tabLogin" onclick="switchTab('loginForm','tabLogin','tabReg')">Ingresar</button>
+      <button class="m-tab"        id="tabReg"   onclick="switchTab('registerForm','tabReg','tabLogin')">Crear cuenta</button>
+    </div>
+    <!-- Login -->
+    <div id="loginForm" class="m-form active">
+      <div class="input-group"><i class="fas fa-envelope"></i><input type="email" id="loginEmail" placeholder="Correo electrónico"></div>
+      <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="loginPassword" placeholder="Contraseña"></div>
+      <button class="btn-primary btn-block" onclick="doLogin()">Ingresar</button>
+      <p id="loginErr" class="err-msg"></p>
+    </div>
+    <!-- Registro -->
+    <div id="registerForm" class="m-form">
+      <div class="input-group"><i class="fas fa-user"></i><input type="text" id="regNombre" placeholder="Nombre completo"></div>
+      <div class="input-group"><i class="fas fa-envelope"></i><input type="email" id="regEmail" placeholder="Correo electrónico"></div>
+      <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="regPwd" placeholder="Contraseña (mín. 6 caracteres)"></div>
+      <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="regPwd2" placeholder="Confirmar contraseña"></div>
+      <button class="btn-primary btn-block" onclick="doRegister()">Crear cuenta gratis</button>
+      <p id="regErr" class="err-msg"></p>
+    </div>
+    <p class="modal-note">🔒 Tus datos están protegidos y seguros</p>
+  </div>
+</div>
+
+<!-- DETALLE PRODUCTO -->
+<div id="productModal" class="modal">
+  <div class="modal-box modal-product">
+    <button class="modal-close" onclick="cerrarModal('productModal')"><i class="fas fa-times"></i></button>
+    <div class="prod-detail-grid">
+      <div class="pd-img-wrap" id="pdImg"></div>
+      <div class="pd-info">
+        <span id="pdCategoria" class="pd-cat-tag"></span>
+        <h2 id="pdNombre"></h2>
+        <div class="pd-precios">
+          <span class="pd-precio" id="pdPrecio"></span>
+          <span class="pd-original" id="pdOriginal"></span>
+          <span class="pd-badge" id="pdBadge"></span>
+        </div>
+        <p id="pdDesc" class="pd-desc"></p>
+        <div class="pd-section">
+          <label>Talla <span class="pd-hint" id="pdTallaHint">— Selecciona una</span></label>
+          <div class="tallas" id="pdTallas"></div>
+        </div>
+        <div class="pd-section">
+          <label>Color <span class="pd-hint" id="pdColorHint">— Selecciona uno</span></label>
+          <div class="colores" id="pdColores"></div>
+        </div>
+        <div class="pd-section">
+          <label>Cantidad</label>
+          <div class="qty-ctrl">
+            <button onclick="cambiarQty(-1)">−</button>
+            <input type="number" id="pdQty" value="1" min="1" max="10">
+            <button onclick="cambiarQty(1)">+</button>
+          </div>
+        </div>
+        <button class="btn-primary btn-block btn-agregar" onclick="agregarAlCarrito()">
+          <i class="fas fa-shopping-bag"></i> Agregar al Carrito
+        </button>
+        <a class="btn-wsp" href="https://wa.me/51965482625?text=Hola, quiero información sobre este producto" target="_blank">
+          <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARRITO -->
+<div id="carritoModal" class="modal">
+  <div class="modal-box modal-large">
+    <button class="modal-close" onclick="cerrarModal('carritoModal')"><i class="fas fa-times"></i></button>
+    <h3 class="modal-title">🛒 Mi Carrito</h3>
+    <div id="carritoItems"></div>
+    <div class="cart-resumen" id="cartResumen"></div>
+    <div class="cart-actions" id="cartActions"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkoutModal" class="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="cerrarModal('checkoutModal')"><i class="fas fa-times"></i></button>
+    <h3 class="modal-title">Finalizar Compra</h3>
+    <div class="chk-grid">
+      <input type="text" id="chkDir" placeholder="Dirección de entrega">
+      <input type="tel"  id="chkTel" placeholder="Teléfono de contacto">
+    </div>
+    <select id="chkPago" class="chk-select">
+      <option>💳 Visa **** 4242</option>
+      <option>💳 Mastercard **** 5555</option>
+      <option>📱 Yape / Plin</option>
+      <option>💵 Pago contra entrega</option>
+    </select>
+    <div id="chkResumen" class="chk-resumen"></div>
+    <button class="btn-primary btn-block" onclick="confirmarCompra()"><i class="fas fa-check-circle"></i> Confirmar pedido</button>
+  </div>
+</div>
+
+<!-- MIS PEDIDOS -->
+<div id="pedidosModal" class="modal">
+  <div class="modal-box modal-large">
+    <button class="modal-close" onclick="cerrarModal('pedidosModal')"><i class="fas fa-times"></i></button>
+    <h3 class="modal-title">📦 Mis Pedidos</h3>
+    <div id="pedidosList"></div>
+  </div>
+</div>
+
+<!-- ÉXITO -->
+<div id="exitoModal" class="modal">
+  <div class="modal-box modal-success">
+    <div class="success-anim">
+      <div class="success-circle"><i class="fas fa-check"></i></div>
+    </div>
+    <h3>¡Compra Exitosa!</h3>
+    <p>Tu pedido fue confirmado. Pronto recibirás un mensaje de seguimiento.</p>
+    <button class="btn-primary" onclick="cerrarModal('exitoModal')">Continuar comprando</button>
+  </div>
+</div>
+
+<!-- TÉRMINOS -->
+<div id="terminosModal" class="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="cerrarModal('terminosModal')"><i class="fas fa-times"></i></button>
+    <h3 class="modal-title">📜 Términos y Condiciones</h3>
+    <div class="modal-text">
+      <p><strong>Cambios y devoluciones:</strong> Se aceptan hasta 30 días después de la compra. Los productos deben estar sin usar, con etiquetas originales.</p>
+      <p><strong>Envíos:</strong> Realizamos envíos a todo el Perú. El tiempo de entrega varía entre 2-5 días hábiles según la ciudad.</p>
+      <p><strong>Garantía:</strong> Todos nuestros productos cuentan con garantía de calidad FERØNIS.</p>
+      <p><strong>Privacidad:</strong> Tus datos personales son tratados con total confidencialidad y no son compartidos con terceros.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CAMBIOS -->
+<div id="cambiosModal" class="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="cerrarModal('cambiosModal')"><i class="fas fa-times"></i></button>
+    <h3 class="modal-title">🔄 Cambios y Devoluciones</h3>
+    <div class="modal-text">
+      <p>Para solicitar un cambio o devolución contáctanos por cualquiera de estos medios:</p>
+      <div class="cambios-links">
+        <a href="tel:0800123456" class="cambio-item"><i class="fas fa-phone-alt"></i><div><strong>Línea gratuita</strong><span>0800-123-456</span></div></a>
+        <a href="https://wa.me/51965482625" target="_blank" class="cambio-item wsp"><i class="fab fa-whatsapp"></i><div><strong>WhatsApp</strong><span>+51 965 482 625</span></div></a>
+        <a href="mailto:cambios@feronis.com" class="cambio-item"><i class="fas fa-envelope"></i><div><strong>Email</strong><span>cambios@feronis.com</span></div></a>
+      </div>
+      <p style="margin-top:16px;color:#888;font-size:13px">Recuerda tener a mano tu número de pedido.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>
